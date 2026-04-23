@@ -7,10 +7,20 @@
     "start": "node agents/orchestrator.js",
     "example": "node run_example.js"
   },
-  "keywords": ["ai-agent", "ingredient-sourcing", "b2b", "cosmetics", "supply-chain", "anthropic", "claude"],
+  "keywords": [
+    "ai-agent",
+    "ingredient-sourcing",
+    "b2b",
+    "cosmetics",
+    "supply-chain",
+    "anthropic",
+    "claude"
+  ],
   "author": "Chris Mahadeo <chris@arikina.com>",
   "license": "UNLICENSED",
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.30.0"
+    "@anthropic-ai/sdk": "^0.30.1",
+    "dotenv": "^17.4.2",
+    "node-fetch": "^3.3.2"
   }
 }
