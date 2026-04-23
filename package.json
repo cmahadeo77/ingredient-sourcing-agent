@@ -1,0 +1,16 @@
+{
+  "name": "ingredient-sourcing-agent",
+  "version": "0.1.0",
+  "description": "AI-powered multi-agent system for B2B ingredient sourcing",
+  "main": "agents/orchestrator.js",
+  "scripts": {
+    "start": "node agents/orchestrator.js",
+    "example": "node run_example.js"
+  },
+  "keywords": ["ai-agent", "ingredient-sourcing", "b2b", "cosmetics", "supply-chain", "anthropic", "claude"],
+  "author": "Chris Mahadeo <chris@arikina.com>",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0"
+  }
+}

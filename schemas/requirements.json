@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Ingredient Sourcing Requirement",
+  "description": "Scoped requirement submitted by a manufacturer or distributor",
+  "type": "object",
+  "required": ["ingredient", "volume", "application", "certifications"],
+  "properties": {
+    "brief_id": {
+      "type": "string",
+      "description": "Auto-generated unique brief identifier"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "submitter": {
+      "type": "object",
+      "properties": {
+        "company": { "type": "string" },
+        "contact_name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "country": { "type": "string" }
+      }
+    },
+    "ingredient": {
+      "type": "object",
+      "required": ["common_name"],
+      "properties": {
+        "common_name": { "type": "string", "example": "Castor Oil" },
+        "inci_name": { "type": "string", "example": "Ricinus Communis (Castor) Seed Oil" },
+        "cas_number": { "type": "string", "example": "8001-79-4" },
+        "category": {
+          "type": "string",
+          "enum": ["carrier_oil", "essential_oil", "butter", "wax", "extract", "hydrosol", "powder", "resin", "other"]
+        }
+      }
+    },
+    "volume": {
+      "type": "object",
+      "required": ["quantity_kg", "frequency"],
+      "properties": {
+        "quantity_kg": { "type": "number", "minimum": 1 },
+        "frequency": {
+          "type": "string",
+          "enum": ["one_time", "monthly", "quarterly", "annual"]
+        },
+        "sample_first": { "type": "boolean", "default": true }
+      }
+    },
+    "application": {
+      "type": "string",
+      "enum": ["cosmetics", "food", "pharma", "aromatherapy", "industrial", "nutraceutical"],
+      "description": "End-use application determines regulatory and cert requirements"
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "USDA_Organic",
+          "NOP",
+          "Ecocert_Organic",
+          "COSMOS_Organic",
+          "COSMOS_Natural",
+          "NATRUE",
+          "Halal",
+          "Kosher",
+          "Vegan",
+          "Non_GMO_Project",
+          "Fair_Trade",
+          "ISO_22000",
+          "GMP",
+          "none_required"
+        ]
+      },
+      "description": "Required certifications — agent verifies these against issuing bodies"
+    },
+    "origin": {
+      "type": "object",
+      "properties": {
+        "preferred_regions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["India", "EU", "USA", "Morocco", "Brazil", "Australia", "China", "any"]
+          }
+        },
+        "excluded_regions": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "extraction_method": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["cold_pressed", "steam_distilled", "solvent_extracted", "CO2_extracted", "expeller_pressed", "any"]
+          }
+        },
+        "grade": {
+          "type": "string",
+          "enum": ["cosmetic", "food", "pharma", "any"]
+        },
+        "docs_required": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["COA", "GC_MS", "SDS", "Spec_Sheet", "Heavy_Metals", "Pesticide_Screen", "Microbial"]
+          }
+        }
+      }
+    },
+    "commercial": {
+      "type": "object",
+      "properties": {
+        "target_price_usd_kg": { "type": "number" },
+        "max_price_usd_kg": { "type": "number" },
+        "incoterms": {
+          "type": "string",
+          "enum": ["FOB", "CIF", "EXW", "DDP", "any"]
+        },
+        "required_by_date": { "type": "string", "format": "date" },
+        "payment_terms": {
+          "type": "string",
+          "enum": ["NET30", "NET60", "50_50", "LC", "TT", "flexible"]
+        }
+      }
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional formulation context or special requirements"
+    }
+  }
+}

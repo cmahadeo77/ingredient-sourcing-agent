@@ -1,0 +1,83 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Supplier Profile",
+  "description": "Standardized supplier record produced by the Discovery Agent",
+  "type": "object",
+  "properties": {
+    "supplier_id": { "type": "string" },
+    "discovered_at": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "string",
+      "enum": ["indiaMart", "kompass", "thomasNet", "linkedin", "trade_directory", "referral", "arikina_network"]
+    },
+    "company": {
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "website": { "type": "string", "format": "uri" },
+        "email": { "type": "string" },
+        "country": { "type": "string" },
+        "region": { "type": "string" },
+        "established_year": { "type": "integer" },
+        "employee_count": { "type": "string" }
+      }
+    },
+    "certifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "cert_type": { "type": "string" },
+          "issuing_body": { "type": "string" },
+          "cert_number": { "type": "string" },
+          "valid_from": { "type": "string", "format": "date" },
+          "valid_until": { "type": "string", "format": "date" },
+          "verified": { "type": "boolean" },
+          "verified_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inci_name": { "type": "string" },
+          "common_name": { "type": "string" },
+          "extraction_method": { "type": "string" },
+          "origin": { "type": "string" },
+          "min_order_kg": { "type": "number" },
+          "price_usd_kg": { "type": "number" },
+          "price_verified_date": { "type": "string", "format": "date" }
+        }
+      }
+    },
+    "documents": {
+      "type": "object",
+      "properties": {
+        "COA": { "type": "boolean" },
+        "GC_MS": { "type": "boolean" },
+        "SDS": { "type": "boolean" },
+        "Spec_Sheet": { "type": "boolean" },
+        "Heavy_Metals": { "type": "boolean" },
+        "Pesticide_Screen": { "type": "boolean" }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "description": "Populated by scoring engine (proprietary weights not included)",
+      "properties": {
+        "total_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "cert_score": { "type": "number" },
+        "price_score": { "type": "number" },
+        "origin_risk_score": { "type": "number" },
+        "lead_time_score": { "type": "number" },
+        "doc_readiness_score": { "type": "number" }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["discovered", "contacted", "responded", "sampled", "qualified", "rejected"]
+    }
+  }
+}

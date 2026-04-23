@@ -1,0 +1,65 @@
+{
+  "brief_id": "CST-2025-001",
+  "submitted_at": "2025-04-23T00:00:00Z",
+  "submitter": {
+    "company": "Example Cosmetics Co.",
+    "contact_name": "Jane Smith",
+    "email": "jsmith@example.com",
+    "country": "USA"
+  },
+  "ingredient": {
+    "common_name": "Castor Oil",
+    "inci_name": "Ricinus Communis (Castor) Seed Oil",
+    "cas_number": "8001-79-4",
+    "category": "carrier_oil"
+  },
+  "volume": {
+    "quantity_kg": 500,
+    "frequency": "monthly",
+    "sample_first": true
+  },
+  "application": "cosmetics",
+  "certifications": ["USDA_Organic", "Non_GMO_Project", "Vegan"],
+  "origin": {
+    "preferred_regions": ["India"],
+    "excluded_regions": []
+  },
+  "quality": {
+    "extraction_method": ["cold_pressed"],
+    "grade": "cosmetic",
+    "docs_required": ["COA", "GC_MS", "SDS", "Spec_Sheet", "Pesticide_Screen"]
+  },
+  "commercial": {
+    "target_price_usd_kg": 3.50,
+    "max_price_usd_kg": 4.25,
+    "incoterms": "CIF",
+    "required_by_date": "2025-06-01",
+    "payment_terms": "NET30"
+  },
+  "notes": "For use in hair growth serum and lash/brow formulations. High ricinoleic acid content preferred (85%+). Pale color required — cosmetic grade.",
+
+  "_example_output": {
+    "status": "complete",
+    "ranked_suppliers": [
+      {
+        "rank": 1,
+        "score": 91,
+        "cert_verified": true,
+        "price_usd_kg": 3.20,
+        "lead_time_days": 21,
+        "origin": "Gujarat, India",
+        "docs_available": ["COA", "GC_MS", "SDS", "Spec_Sheet", "Pesticide_Screen"]
+      },
+      {
+        "rank": 2,
+        "score": 84,
+        "cert_verified": true,
+        "price_usd_kg": 3.45,
+        "lead_time_days": 28,
+        "origin": "Rajasthan, India",
+        "docs_available": ["COA", "SDS", "Spec_Sheet"]
+      }
+    ],
+    "brief_generated_at": "2025-04-23T01:14:00Z"
+  }
+}
