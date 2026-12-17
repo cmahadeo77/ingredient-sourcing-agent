@@ -131,7 +131,9 @@ Each supplier is scored across five dimensions. Weights are proprietary.
 
 ## Status
 
-`[ ] Discovery Agent` — in development
+_Last updated: December 2026_
+
+`[x] Discovery Agent` — built: Brave Search discovery, page fetch and Claude supplier-profile extraction with de-duplication; live test pending
 `[ ] Certification Agent` — in development
 `[ ] Document Agent` — in development
 `[ ] Pricing Agent` — in development
